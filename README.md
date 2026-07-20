@@ -1,6 +1,6 @@
 # agentos-runtime
 
-`agentos-runtime` 是一个 protocol-first 的 Python agent runtime。它提供 Agent 注册、上下文注入、工具注册、模型 tool-call loop、运行结果封装、事件日志和产物目录等底座能力。
+`agentos-runtime` 是一个 protocol-first 的 Python agent runtime。它提供 Agent 注册、上下文注入、工具注册、模型 tool-call loop、本地 RAG、运行结果封装、事件日志和产物目录等底座能力。
 
 这个仓库是分发仓库，只放文档、示例和 Release 入口，不放底座源码。业务项目应通过公开 API 接入，不直接修改 `agentos_runtime`/`agentos` 的内部实现。
 
@@ -9,31 +9,31 @@
 当前版本：
 
 ```text
-agentos-runtime==0.1.0
+agentos-runtime==0.2.0
 ```
 
 从 GitHub Release 安装：
 
 ```bash
-pip install "agentos-runtime @ https://github.com/yangjinhao06-droid/agentos-runtime-release/releases/download/v0.1.0/agentos_runtime-0.1.0-py3-none-any.whl"
+pip install "agentos-runtime @ https://github.com/yangjinhao06-droid/agentos-runtime-release/releases/download/v0.2.0/agentos_runtime-0.2.0-py3-none-any.whl"
 ```
 
 在 `requirements.txt` 中固定版本：
 
 ```txt
-agentos-runtime @ https://github.com/yangjinhao06-droid/agentos-runtime-release/releases/download/v0.1.0/agentos_runtime-0.1.0-py3-none-any.whl
+agentos-runtime @ https://github.com/yangjinhao06-droid/agentos-runtime-release/releases/download/v0.2.0/agentos_runtime-0.2.0-py3-none-any.whl
 ```
 
 校验 wheel：
 
 ```bash
-sha256sum agentos_runtime-0.1.0-py3-none-any.whl
+sha256sum agentos_runtime-0.2.0-py3-none-any.whl
 ```
 
 期望值：
 
 ```text
-9ac933db5dff71f11f11209f661589ca91a05258eaefe45b5d8d473b71d8e7ed
+bac788cba215555bc530bbfa5d326d0c192edbf7ac0072587564e37dfb9d2116
 ```
 
 ## Requirements
@@ -41,6 +41,7 @@ sha256sum agentos_runtime-0.1.0-py3-none-any.whl
 - Python >= 3.10
 - OS: Linux/macOS/Windows should work for the runtime package itself
 - Package type: pure Python wheel, `py3-none-any`
+- RAG PDF loading uses `pypdf`
 
 运行 LLM agent 时，业务项目需要按自己的模型服务配置环境变量，例如：
 
@@ -63,6 +64,8 @@ export OPENAI_API_KEY="..."
 - `AgentToolResult`
 - `RunState`
 - `ContextResource`
+- `agentos.rag`
+- `agentos.examples`
 - `agents.yaml`
 
 不要修改安装到 `site-packages` 中的 runtime 文件。如果需要新增底座能力，应由 runtime 维护方统一改底座并发布新版本。
@@ -72,20 +75,37 @@ export OPENAI_API_KEY="..."
 最小示例见：
 
 ```text
-examples/minimal_agent/
+agentos.examples.minimal_agent
 ```
 
 运行：
 
 ```bash
-cd examples/minimal_agent
-python run.py
+python -m agentos.examples.minimal_agent.run
 ```
 
 工具调用示例见：
 
 ```text
-examples/tool_call_agent/
+agentos.examples.tool_call_agent
+```
+
+运行：
+
+```bash
+python -m agentos.examples.tool_call_agent.run
+```
+
+RAG 示例见：
+
+```text
+agentos.examples.minimal_rag
+```
+
+运行：
+
+```bash
+python -m agentos.examples.minimal_rag.main "How does agentos RAG work?"
 ```
 
 接口说明见：
@@ -99,7 +119,7 @@ docs/API.md
 当前采用固定版本发布：
 
 ```text
-v0.1.0
+v0.2.0
 ```
 
 业务项目应固定依赖到具体 Release URL，不建议直接安装 main 分支。

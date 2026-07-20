@@ -106,6 +106,60 @@ return AgentToolResult(
 )
 ```
 
+## RAG
+
+`agentos.rag` provides lightweight local-document RAG primitives. This version is BM25 keyword retrieval, not embedding/vector search.
+
+```python
+from agentos.rag import KeywordRetriever, chunk_documents, load_documents
+
+documents = load_documents("knowledge")
+chunks = chunk_documents(documents, chunk_size=800, overlap=120)
+retriever = KeywordRetriever(chunks)
+
+results = retriever.retrieve("How does agentos RAG work?", top_k=4)
+```
+
+Supported input files:
+
+- `.txt`
+- `.md`
+- `.pdf`
+
+Expose a retriever as a read-only tool:
+
+```python
+from agentos.rag import retrieval_tool_registry
+
+tools = retrieval_tool_registry(retriever, name="retrieve_knowledge")
+```
+
+RAG source and chunk identifiers are public model/tool outputs. The runtime keeps them relative to the knowledge root and avoids absolute local paths.
+
+## Model Clients
+
+Default model calls use the configured OpenAI-compatible chat client.
+
+Responses API support is also available:
+
+```python
+from agentos import ResponsesModelClient
+
+agent = MyAgent(
+    name="my_agent",
+    llm=ResponsesModelClient.from_env(),
+)
+```
+
+For local Codex provider reuse:
+
+```python
+agent = MyAgent(
+    name="my_agent",
+    llm=ResponsesModelClient.from_codex(reasoning_effort="ultra"),
+)
+```
+
 ## Context
 
 ### `RunState`
@@ -172,6 +226,16 @@ Business code should treat these fields as the stable contract:
 - `error`: error information when execution fails.
 - `logs`: runtime logs.
 - `artifacts`: generated artifact references.
+
+## Packaged Examples
+
+The wheel includes runnable examples:
+
+```bash
+python -m agentos.examples.minimal_agent.run
+python -m agentos.examples.tool_call_agent.run
+python -m agentos.examples.minimal_rag.main "How does agentos RAG work?"
+```
 
 ## Compatibility Rule
 
