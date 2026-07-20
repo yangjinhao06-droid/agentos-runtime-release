@@ -100,12 +100,15 @@ RAG 示例见：
 
 ```text
 agentos.examples.minimal_rag
+examples/minimal_rag/
 ```
 
 运行：
 
 ```bash
 python -m agentos.examples.minimal_rag.main "How does agentos RAG work?"
+cd examples/minimal_rag
+python retrieve_only.py "How does agentos RAG work?"
 ```
 
 接口说明见：
