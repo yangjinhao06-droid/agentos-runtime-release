@@ -1,0 +1,12 @@
+agents:
+  - agent_id: tool_calling_agent
+    import_path: agents.ToolCallingAgent
+    when_to_use: Answer a question by using registered tools when needed.
+    input_keys: [question]
+    output_keys: [answer]
+    model: gpt-5.5
+    optional: false
+    skill: |
+      Answer the user question. Use tools when they are useful.
+    external_tools:
+      - lookup_fact

@@ -1,0 +1,5 @@
+agents:
+  - agent_id: echo
+    import_path: agents.EchoAgent
+    skill: |
+      Echo the message payload.
